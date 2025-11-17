@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Welcome to Soko Hub{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 text-center">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Welcome to Soko Hub</h1>
+        <p class="fs-4">Your minimal marketplace for everything.</p>
+        <a href="{% url 'product_list' %}" class="btn btn-primary btn-lg">Browse Products</a>
+    </div>
+</div>
+
+<h2 class="mb-4">Newest Products</h2>
+<div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+    {% for product in products %}
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                    <img src="https://via.placeholder.com/300x200.png?text=No+Image" class="card-img-top" alt="No image">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text text-muted">Sold by: {{ product.vendor.username }}</p>
+                    <h6 class="card-subtitle mb-2 text-success">${{ product.price }}</h6>
+                </div>
+                <div class="card-footer bg-white border-0 p-3">
+                    <a href="{% url 'product_detail' product.pk %}" class="btn btn-outline-primary w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>No products available yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
